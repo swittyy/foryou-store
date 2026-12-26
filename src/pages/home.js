@@ -41,7 +41,7 @@ export function homePage() {
       <section class="band" aria-labelledby="visit-title">
         <p class="eyebrow">Магазин в Омске</p>
         <h2 id="visit-title">Приходите примерить</h2>
-        <p>${STORE.address}. ${STORE.delivery}</p>
+        <p>${STORE.address}</p>
         <a class="button button--light" href="#/about">О магазине</a>
       </section>`,
   };

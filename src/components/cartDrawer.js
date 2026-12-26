@@ -30,7 +30,7 @@ function render() {
         ? `<ul class="lines">${lines.map(lineMarkup).join("")}</ul>
            <div class="drawer__foot">
              <p class="total"><span>Сумма</span><strong>${formatPrice(cart.subtotal())}</strong></p>
-             <p class="hint">Демонстрационные цены. Стоимость доставки не рассчитывается.</p>
+             <p class="hint">Демонстрационные цены.</p>
              <a class="button button--wide" href="#/checkout">Перейти к оформлению</a>
            </div>`
         : `<div class="empty"><p class="empty__title">Корзина пока пуста</p><p>Выберите вещи, которые вам нравятся.</p><a class="button" href="#/catalog">Смотреть каталог</a></div>`

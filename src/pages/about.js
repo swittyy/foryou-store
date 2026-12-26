@@ -14,7 +14,6 @@ export function aboutPage() {
           <dl class="facts">
             <dt>Адрес</dt><dd><address>${STORE.address}</address></dd>
             <dt>Размеры</dt><dd>48–62</dd>
-            <dt>Доставка</dt><dd>${STORE.delivery}</dd>
           </dl>
           <div class="actions">
             <a class="button" href="${STORE.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>

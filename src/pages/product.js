@@ -52,8 +52,6 @@ export function productPage(id) {
             <h2 class="small-title">Описание</h2>
             <p>${product.description}</p>
             <p class="hint">Описание и наличие приведены для примера. Состав, уход и мерки добавит магазин.</p>
-            <h2 class="small-title">Доставка</h2>
-            <p>${STORE.delivery}</p>
           </div>
         </div>
       </section>

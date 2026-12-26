@@ -3,14 +3,11 @@ import { cart } from "../state/cart.js";
 import { formatPrice } from "../utils/format.js";
 import { toast } from "../utils/toast.js";
 
-const REGIONS = ["Омск", "Россия", "Страны СНГ"];
-
-const summary = (region) =>
+const summary = () =>
   [
     "ДЕМО-ЗАКАЗ ForYou (не является настоящим заказом)",
     ...cart.lines().map((l) => `${l.product.name}, размер ${l.size}, ${l.qty} шт. — ${formatPrice(l.product.price * l.qty)}`),
     `Сумма (демо-цены): ${formatPrice(cart.subtotal())}`,
-    `Доставка: ${region}`,
   ].join("\n");
 
 export function checkoutPage() {
@@ -20,7 +17,6 @@ export function checkoutPage() {
     html: `<section class="section checkout"></section>`,
     mount(root) {
       const section = root.querySelector(".checkout");
-      let region = REGIONS[0];
 
       const render = () => {
         const lines = cart.lines();
@@ -31,10 +27,7 @@ export function checkoutPage() {
              <p class="notice">Заказ никуда не отправляется, оплата не принимается, личные данные не запрашиваются.</p>
              <div class="checkout__layout">
                <form novalidate>
-                 <fieldset class="regions"><legend>Куда доставить</legend>
-                   ${REGIONS.map((r) => `<label class="check"><input type="radio" name="region" value="${r}" ${r === region ? "checked" : ""} /> ${r}</label>`).join("")}
-                 </fieldset>
-                 <p class="hint">Сроки, стоимость и способы оплаты магазин ещё не подтвердил.</p>
+                 <p class="hint">Способы оплаты магазин ещё не подтвердил.</p>
                  <div class="actions">
                    <button class="button" type="submit">Скопировать состав заказа</button>
                    <a class="button button--outline" href="${STORE.telegram}" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
@@ -49,12 +42,9 @@ export function checkoutPage() {
              </div>`;
       };
 
-      section.addEventListener("change", ({ target }) => {
-        if (target.name === "region") region = target.value;
-      });
       section.addEventListener("submit", async (event) => {
         event.preventDefault();
-        const text = summary(region);
+        const text = summary();
         try {
           await navigator.clipboard.writeText(text);
           toast("Состав заказа скопирован");

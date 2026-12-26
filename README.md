@@ -26,7 +26,7 @@ npm run preview
 src/
   main.js        boot
   router.js      hash routes (#/, #/catalog, #/product/:id, #/about, #/checkout)
-  config.js      store facts (address, links, delivery, sizes)
+  config.js      store facts (address, links, sizes)
   data/          DEMO products and categories
   state/         cart and favorites (localStorage)
   components/    header, footer, cards, cart drawer, search
@@ -50,7 +50,7 @@ copies the cart contents to the clipboard.
 
 ## Not yet confirmed by the store
 
-Real catalogue, prices, stock, delivery cost and timing, payment, returns.
+Real catalogue, prices, stock, payment, returns.
 
 ## Store links
 

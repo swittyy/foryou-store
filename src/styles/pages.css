@@ -79,8 +79,6 @@ address { font-style: normal; }
 .checkout h1 { margin-bottom: 20px; }
 .notice { padding: 14px 18px; border: 1px solid var(--line); background: var(--surface); }
 .checkout__layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 96px); margin-top: 32px; }
-.regions { margin: 0 0 16px; padding: 0; border: 0; }
-.regions legend { font-family: var(--serif); font-size: 22px; margin-bottom: 8px; }
 .copy-fallback { margin-top: 20px; }
 .order li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
 .order small { display: block; color: var(--muted); }
