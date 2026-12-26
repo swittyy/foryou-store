@@ -16,7 +16,7 @@ const links = () => LINKS.map(([href, key, label]) => `<a href="${href}" data-na
 
 export function renderHeader(root) {
   root.innerHTML = `
-    <p class="demo-bar">Демонстрационный сайт: товары и цены не являются предложением магазина</p>
+    <p class="demo-bar"><strong>Демо</strong> Это демонстрационный сайт</p>
     <header class="site-header">
       <button class="icon-button menu-button" type="button" data-menu aria-haspopup="dialog" aria-label="Открыть меню">${icons.menu}</button>
       <a class="wordmark" href="#/" aria-label="ForYou — на главную">ForYou</a>
