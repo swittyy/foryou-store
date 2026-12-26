@@ -2,7 +2,7 @@ name: Deploy ForYou demo to GitHub Pages
 
 on:
   push:
-    branches: [feature/storefront]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
