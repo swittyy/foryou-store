@@ -1,0 +1,2 @@
+Subsets of Lora (Copyright The Lora Project Authors) and Inter (Copyright The Inter Project Authors),
+both distributed under the SIL Open Font License 1.1: https://openfontlicense.org

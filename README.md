@@ -1,13 +1,10 @@
 # ForYou Store
 
-Frontend prototype for ForYou, a women's clothing store in Omsk.
+Frontend demo for ForYou, a women's clothing store in Omsk (sizes 48–62).
 
 ## Stack
 
-- Vite
-- Vanilla JavaScript
-- CSS
-- GitHub Actions for CI
+Vite, vanilla JavaScript, CSS. No runtime dependencies.
 
 ## Development
 
@@ -18,20 +15,42 @@ npm install
 npm run dev
 ```
 
-## Production build
-
 ```bash
-npm run build
+npm run build     # output in dist/
 npm run preview
 ```
 
-The build output is generated in `dist/`.
+## Structure
 
-## Project status
+```
+src/
+  main.js        boot
+  router.js      hash routes (#/, #/catalog, #/product/:id, #/about, #/checkout)
+  config.js      store facts (address, links, delivery, sizes)
+  data/          DEMO products and categories
+  state/         cart and favorites (localStorage)
+  components/    header, footer, cards, cart drawer, search
+  pages/         one module per route
+  styles/        tokens and base, layout, components, pages
+  utils/
+public/
+  images/        original demo illustrations
+  fonts/         subsets of Lora and Inter (SIL OFL 1.1)
+```
 
-This is a frontend-only demo. Product data, checkout behavior, payment,
-inventory, and backend integrations will be designed after the store approves
-the demo and confirms its actual sales process.
+## Demo content
+
+Products, prices, stock and descriptions in `src/data/products.js` are invented
+for demonstration and are labelled as such in the interface. The illustrations
+are placeholders: replace them with the store's own photographs (3:4 ratio,
+hero 5:6) and update the paths in `products.js` and `pages/home.js`.
+
+Checkout sends nothing, takes no payment and asks for no personal data. It only
+copies the cart contents to the clipboard.
+
+## Not yet confirmed by the store
+
+Real catalogue, prices, stock, delivery cost and timing, payment, returns.
 
 ## Store links
 
@@ -40,7 +59,5 @@ the demo and confirms its actual sales process.
 
 ## CI
 
-GitHub Actions installs dependencies and builds the frontend on pushes to
-`main` and pull requests targeting `main`.
-
-Vercel is intentionally not configured until the store approves the project.
+GitHub Actions installs dependencies and builds on pushes to `main` and pull
+requests targeting `main`. Vercel is intentionally not configured.
