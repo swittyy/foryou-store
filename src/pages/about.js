@@ -1,3 +1,4 @@
+import { asset } from "../utils/asset.js";
 import { STORE } from "../config.js";
 
 export function aboutPage() {
@@ -20,7 +21,7 @@ export function aboutPage() {
             <a class="button button--outline" href="${STORE.telegram}" target="_blank" rel="noopener noreferrer">Telegram</a>
           </div>
         </div>
-        <img src="/images/hero.svg" alt="" width="1000" height="1200" loading="lazy" />
+        <img src="${asset("images/hero.svg")}" alt="" width="1000" height="1200" loading="lazy" />
       </section>`,
   };
 }

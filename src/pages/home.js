@@ -1,3 +1,4 @@
+import { asset } from "../utils/asset.js";
 import { CATEGORIES, PRODUCTS } from "../data/products.js";
 import { STORE } from "../config.js";
 import { productCard } from "../components/productCard.js";
@@ -16,7 +17,7 @@ export function homePage() {
           <a class="button" href="#/catalog">Смотреть каталог ${icons.arrow}</a>
         </div>
         <figure class="hero__media">
-          <img src="/images/hero.svg" alt="Пальто, платье и блуза на вешалке в залитой светом арке" width="1000" height="1200" fetchpriority="high" />
+          <img src="${asset("images/hero.svg")}" alt="Пальто, платье и блуза на вешалке в залитой светом арке" width="1000" height="1200" fetchpriority="high" />
           <figcaption>Демонстрационная иллюстрация</figcaption>
         </figure>
       </section>
@@ -26,7 +27,7 @@ export function homePage() {
         <ul class="categories">
           ${CATEGORIES.map((c) => `
             <li><a class="category" href="#/catalog?category=${c.id}">
-              <span class="category__media"><img src="/images/${c.cover}-2.svg" alt="" width="600" height="800" loading="lazy" decoding="async" /></span>
+              <span class="category__media"><img src="${asset(`images/${c.cover}-2.svg`)}" alt="" width="600" height="800" loading="lazy" decoding="async" /></span>
               <span class="category__name">${c.name}</span><span class="category__note">${c.note}</span>
             </a></li>`).join("")}
         </ul>

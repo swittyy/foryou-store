@@ -1,5 +1,6 @@
 // DEMONSTRATION DATA ONLY — not the real ForYou assortment, prices or stock.
 // Replace this file (and public/images) once the store provides real products.
+import { asset } from "../utils/asset.js";
 import { SIZES } from "../config.js";
 
 export const CATEGORIES = [
@@ -18,7 +19,7 @@ const item = (id, name, category, price, color, unavailable, isNew, about) => ({
   color,
   isNew,
   sizes: SIZES.filter((size) => !unavailable.includes(size)),
-  images: [1, 2, 3].map((n) => `/images/${id}-${n}.svg`),
+  images: [1, 2, 3].map((n) => asset(`images/${id}-${n}.svg`)),
   description: about,
 });
 
