@@ -1,4 +1,4 @@
-import { PRODUCTS, findProduct } from "../data/products.js";
+import { PRODUCTS, findCategory, findProduct } from "../data/products.js";
 import { SIZES, STORE } from "../config.js";
 import { cart, MAX_QTY } from "../state/cart.js";
 import { favoriteButton, priceMarkup, productCard } from "../components/productCard.js";
@@ -21,24 +21,26 @@ export function productPage(id) {
         <a class="text-button back" href="#/catalog">Назад в каталог</a>
         <div class="product">
           <div class="gallery">
-            <img class="gallery__main" src="${product.images[0]}" alt="${product.name}: ${VIEWS[0]} (демонстрационная иллюстрация)" width="600" height="800" />
+            <img class="gallery__main" src="${product.images[0]}" alt="${product.name}: ${VIEWS[0]} (иллюстрация)" width="600" height="800" />
             <div class="gallery__thumbs" role="group" aria-label="Изображения товара">
               ${product.images.map((src, i) => `<button type="button" data-image="${i}" aria-pressed="${i === 0}" aria-label="Показать: ${VIEWS[i]}"><img src="${src}" alt="" width="600" height="800" /></button>`).join("")}
             </div>
           </div>
           <div class="product__info">
-            <p class="eyebrow">Демонстрационная модель</p>
+            <p class="eyebrow">${findCategory(product.category).name}</p>
             <div class="product__title"><h1>${product.name}</h1>${favoriteButton(product)}</div>
             ${priceMarkup(product.price)}
-            <p class="product__color">Цвет: ${product.color}</p>
+            ${product.color ? `<p class="product__color">Цвет: ${product.color}</p>` : ""}
             <form novalidate>
-              <fieldset class="sizes" aria-describedby="size-error">
+              ${product.sizes.length
+                ? `<fieldset class="sizes" aria-describedby="size-error">
                 <legend>Размер</legend>
                 ${SIZES.map((size) => {
                   const off = !product.sizes.includes(size);
                   return `<label><input type="radio" name="size" value="${size}" ${off ? "disabled" : ""} /><span>${size}${off ? '<span class="visually-hidden"> — нет в наличии</span>' : ""}</span></label>`;
                 }).join("")}
-              </fieldset>
+              </fieldset>`
+                : `<p class="notice">Размер этой модели уточняйте в магазине.</p>`}
               <p class="error" id="size-error" role="alert"></p>
               <div class="buy">
                 <div class="stepper" role="group" aria-label="Количество">
@@ -49,9 +51,7 @@ export function productPage(id) {
                 <button class="button" type="submit">В корзину</button>
               </div>
             </form>
-            <h2 class="small-title">Описание</h2>
-            <p>${product.description}</p>
-            <p class="hint">Описание и наличие приведены для примера. Состав, уход и мерки добавит магазин.</p>
+            <p class="hint">Фото пока нет: на изображении иллюстрация, реальная вещь может отличаться.</p>
           </div>
         </div>
       </section>
@@ -69,7 +69,7 @@ export function productPage(id) {
         if (!button) return;
         const index = Number(button.dataset.image);
         main.src = product.images[index];
-        main.alt = `${product.name}: ${VIEWS[index]} (демонстрационная иллюстрация)`;
+        main.alt = `${product.name}: ${VIEWS[index]} (иллюстрация)`;
         root.querySelectorAll("[data-image]").forEach((b) => b.setAttribute("aria-pressed", b === button));
       });
 
@@ -83,7 +83,7 @@ export function productPage(id) {
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         const size = Number(new FormData(form).get("size"));
-        if (!size) {
+        if (product.sizes.length && !size) {
           error.textContent = "Выберите размер, чтобы добавить вещь в корзину.";
           form.querySelector("input:enabled").focus();
           return;

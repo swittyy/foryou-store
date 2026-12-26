@@ -8,16 +8,12 @@
 .hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
 .hero__media figcaption { position: absolute; right: 12px; bottom: 10px; padding: 2px 8px; background: var(--paper); font-size: 11px; color: var(--muted); }
 
-.categories { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 24px; }
-.categories li { grid-column: span 2; }
-.categories li:nth-child(-n + 2) { grid-column: span 3; }
+.categories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .category { display: block; }
 .category__media { display: block; overflow: hidden; aspect-ratio: 3 / 4; background: var(--beige); }
-.categories li:nth-child(-n + 2) .category__media { aspect-ratio: 5 / 4; }
 .category__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; transition: transform 600ms ease; }
 .category:hover img { transform: scale(1.04); }
 .category__name { display: block; margin-top: 14px; font-family: var(--serif); font-size: clamp(19px, 2vw, 26px); line-height: 1.2; }
-.category__note { display: block; font-size: 13px; color: var(--muted); }
 
 .band { padding: var(--space) var(--gutter); background: var(--ink); color: var(--paper); text-align: center; }
 .band .eyebrow { color: var(--beige); }
@@ -89,10 +85,7 @@ address { font-style: normal; }
   .hero__media { order: -1; min-height: 0; aspect-ratio: 5 / 4; border-left: 0; border-bottom: 1px solid var(--line); }
   .hero__media img { object-position: center 66%; }
   .hero__text { padding-block: 36px 48px; }
-  .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
-  .categories li, .categories li:nth-child(-n + 2) { grid-column: span 1; }
-  .categories li:first-child { grid-column: 1 / -1; }
-  .categories li:nth-child(2) .category__media { aspect-ratio: 3 / 4; }
+  .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
   .about, .checkout__layout { grid-template-columns: 1fr; }
 }
 @media (min-width: 768px) and (max-width: 899px) {

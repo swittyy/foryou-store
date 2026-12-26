@@ -1,4 +1,4 @@
-import { findProduct } from "../data/products.js";
+import { findProduct, orderSizes } from "../data/products.js";
 import { load, save } from "../utils/storage.js";
 
 const KEY = "foryou.cart.v1";
@@ -9,7 +9,7 @@ const clamp = (qty) => Math.min(MAX_QTY, Math.max(1, Math.trunc(qty) || 1));
 // Drop anything stale or tampered with before trusting stored data.
 const sanitize = (raw) =>
   (Array.isArray(raw) ? raw : [])
-    .filter((line) => findProduct(line?.id)?.sizes.includes(line.size))
+    .filter((line) => findProduct(line?.id) && orderSizes(findProduct(line.id)).includes(line.size))
     .map(({ id, size, qty }) => ({ id, size, qty: clamp(qty) }));
 
 let lines = sanitize(load(KEY, []));

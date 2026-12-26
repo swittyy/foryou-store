@@ -7,6 +7,6 @@ export function renderFooter(root) {
       <nav aria-label="Навигация в подвале"><h2>Разделы</h2><a href="#/">Главная</a><a href="#/catalog">Каталог</a><a href="#/about">О магазине</a></nav>
       <div><h2>Мы в сети</h2><a href="${STORE.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a><a href="${STORE.telegram}" target="_blank" rel="noopener noreferrer">Telegram</a></div>
       <div><h2>Магазин</h2><p>${STORE.address}</p></div>
-      <p class="site-footer__note">Демонстрационная версия. Товары, цены, наличие и иллюстрации приведены для примера.</p>
+      <p class="site-footer__note">Демонстрационная версия сайта. Вместо фотографий пока иллюстрации.</p>
     </footer>`;
 }

@@ -27,30 +27,30 @@ src/
   main.js        boot
   router.js      hash routes (#/, #/catalog, #/product/:id, #/about, #/checkout)
   config.js      store facts (address, links, sizes)
-  data/          DEMO products and categories
+  data/          products and categories
   state/         cart and favorites (localStorage)
   components/    header, footer, cards, cart drawer, search
   pages/         one module per route
   styles/        tokens and base, layout, components, pages
   utils/
 public/
-  images/        original demo illustrations
+  images/        original placeholder illustrations
   fonts/         subsets of Lora and Inter (SIL OFL 1.1)
 ```
 
-## Demo content
+## Content
 
-Products, prices, stock and descriptions in `src/data/products.js` are invented
-for demonstration and are labelled as such in the interface. The illustrations
-are placeholders: replace them with the store's own photographs (3:4 ratio,
-hero 5:6) and update the paths in `products.js` and `pages/home.js`.
+Products live in `src/data/products.js`; names, prices and sizes come from the
+store. An empty size list shows "size to be confirmed". Sizes and names for some
+models are still missing. Images are placeholder illustrations: replace them with
+the store's own photographs (3:4 ratio, hero 5:6).
 
-Checkout sends nothing, takes no payment and asks for no personal data. It only
-copies the cart contents to the clipboard.
+The site is still a demo: checkout sends nothing, takes no payment and asks for
+no personal data. It only copies the cart contents to the clipboard.
 
 ## Not yet confirmed by the store
 
-Real catalogue, prices, stock, payment, returns.
+Photographs, colours, missing sizes, stock, payment, returns.
 
 ## Store links
 

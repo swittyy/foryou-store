@@ -1,43 +1,44 @@
-// DEMONSTRATION DATA ONLY — not the real ForYou assortment, prices or stock.
-// Replace this file (and public/images) once the store provides real products.
+// Names, prices and sizes come from the store. An empty size list means the
+// store has not given sizes yet. Images are placeholder illustrations.
 import { asset } from "../utils/asset.js";
-import { SIZES } from "../config.js";
 
 export const CATEGORIES = [
-  { id: "new", name: "Новинки", note: "Свежие образы", cover: "p01" },
-  { id: "dresses", name: "Платья", note: "На каждый повод", cover: "p03" },
-  { id: "casual", name: "Повседневная одежда", note: "Для вашего ритма", cover: "p05" },
-  { id: "outerwear", name: "Верхняя одежда", note: "Когда за окном прохладно", cover: "p08" },
-  { id: "sets", name: "Комплекты", note: "Готовые сочетания", cover: "p11" },
+  { id: "sweaters", name: "Кофты", cover: "k01", keywords: "кофта свитер джемпер" },
+  { id: "tshirts", name: "Футболки", cover: "t02", keywords: "футболка майка" },
+  { id: "vests", name: "Безрукавки", cover: "v01", keywords: "безрукавка жилет жилетка" },
+  { id: "coats", name: "Пальто", cover: "c02", keywords: "пальто верхняя одежда" },
 ];
 
-const item = (id, name, category, price, color, unavailable, isNew, about) => ({
+const item = (id, name, category, price, sizes = [], color = "") => ({
   id,
   name,
   category,
   price,
+  sizes,
   color,
-  isNew,
-  sizes: SIZES.filter((size) => !unavailable.includes(size)),
   images: [1, 2, 3].map((n) => asset(`images/${id}-${n}.svg`)),
-  description: about,
 });
 
+const VEST_SIZES = [46, 48, 50, 52, 54, 56, 58];
+
 export const PRODUCTS = [
-  item("p01", "Платье с запахом", "dresses", 4900, "Терракотовый", [62], true, "Приталенный силуэт с поясом и расклешённой юбкой."),
-  item("p02", "Платье-рубашка", "dresses", 4500, "Песочный", [48], false, "Прямой крой, отложной воротник, пуговицы по всей длине и пояс."),
-  item("p03", "Платье миди", "dresses", 5200, "Эспрессо", [60, 62], true, "Лаконичное платье с V-образным вырезом и длинным рукавом."),
-  item("p04", "Блуза свободная", "casual", 2900, "Молочный", [], true, "Мягкая линия плеча и объёмный рукав на манжете."),
-  item("p05", "Кардиган на пуговицах", "casual", 3600, "Карамельный", [50], false, "Удлинённый кардиган с карманами и резинкой по низу."),
-  item("p06", "Брюки прямые", "casual", 3200, "Тёмный шоколад", [], false, "Прямые брюки со стрелками и широким поясом."),
-  item("p07", "Юбка расклешённая", "casual", 2700, "Оливковый беж", [58], false, "Длина миди и мягкие вертикальные складки."),
-  item("p08", "Пальто с поясом", "outerwear", 11900, "Кэмел", [48, 62], true, "Длинное пальто с широкими лацканами и поясом."),
-  item("p09", "Куртка стёганая", "outerwear", 8900, "Серо-бежевый", [52], false, "Стёганая куртка с высоким воротником и молнией."),
-  item("p10", "Жакет классический", "outerwear", 5900, "Каштановый", [62], false, "Однобортный жакет с карманами."),
-  item("p11", "Костюм с брюками", "sets", 8400, "Тауп", [60], true, "Жакет и прямые брюки в одном оттенке."),
-  item("p12", "Комплект с юбкой", "sets", 6700, "Пудровый беж", [48], false, "Свободный верх и юбка миди."),
-  item("p13", "Комплект с кардиганом", "sets", 7100, "Графитовый беж", [], false, "Кардиган и брюки для спокойного повседневного образа."),
-  item("p14", "Блуза с манжетами", "casual", 3100, "Розовое дерево", [54, 56], false, "Круглый вырез и свободный рукав."),
+  item("k01", "Кофта, модель 1", "sweaters", 900, [52, 54]),
+  item("k02", "Кофта, модель 2", "sweaters", 1150),
+  item("t01", "Футболка, модель 1", "tshirts", 650),
+  item("t02", "Футболка, модель 2", "tshirts", 650),
+  item("t03", "Футболка, модель 3", "tshirts", 650),
+  item("v01", "Безрукавка, модель 1", "vests", 900, VEST_SIZES),
+  item("v02", "Безрукавка, модель 2", "vests", 900, VEST_SIZES),
+  item("v03", "Безрукавка, модель 3", "vests", 900, VEST_SIZES),
+  item("c01", "Пальто чёрное", "coats", 2500, [60], "Чёрный"),
+  item("c02", "Пальто коричневое", "coats", 2500, [58], "Коричневый"),
 ];
 
 export const findProduct = (id) => PRODUCTS.find((product) => product.id === id);
+export const findCategory = (id) => CATEGORIES.find((category) => category.id === id);
+
+// Size 0 stands for "to be confirmed with the store".
+export const orderSizes = (product) => (product.sizes.length ? product.sizes : [0]);
+export const sizeLabel = (size) => (size ? `Размер ${size}` : "Размер уточняется");
+export const sizesText = ({ sizes }) =>
+  sizes.length ? `Размеры: ${sizes.join(" · ")}` : "Размер уточняйте в магазине";

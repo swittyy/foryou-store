@@ -1,4 +1,5 @@
 import { cart, MAX_QTY } from "../state/cart.js";
+import { sizeLabel } from "../data/products.js";
 import { createDialog } from "../utils/dialog.js";
 import { formatPrice } from "../utils/format.js";
 import { icons } from "./icons.js";
@@ -10,14 +11,14 @@ const lineMarkup = ({ id, size, qty, product }) => `
     <a href="#/product/${id}" tabindex="-1" aria-hidden="true"><img src="${product.images[0]}" alt="" width="600" height="800" /></a>
     <div>
       <a class="line__title" href="#/product/${id}">${product.name}</a>
-      <p>Размер ${size}</p>
-      <p>${formatPrice(product.price * qty)} <span class="price__demo">демо</span></p>
+      <p>${sizeLabel(size)}</p>
+      <p>${formatPrice(product.price * qty)}</p>
       <div class="stepper">
         <button type="button" data-step="-1" aria-label="Уменьшить количество: ${product.name}" ${qty <= 1 ? "disabled" : ""}>−</button>
         <span aria-live="polite">${qty}</span>
         <button type="button" data-step="1" aria-label="Увеличить количество: ${product.name}" ${qty >= MAX_QTY ? "disabled" : ""}>+</button>
       </div>
-      <button class="text-button" type="button" data-remove aria-label="Удалить: ${product.name}, размер ${size}">Удалить</button>
+      <button class="text-button" type="button" data-remove aria-label="Удалить: ${product.name}">Удалить</button>
     </div>
   </li>`;
 
@@ -30,7 +31,6 @@ function render() {
         ? `<ul class="lines">${lines.map(lineMarkup).join("")}</ul>
            <div class="drawer__foot">
              <p class="total"><span>Сумма</span><strong>${formatPrice(cart.subtotal())}</strong></p>
-             <p class="hint">Демонстрационные цены.</p>
              <a class="button button--wide" href="#/checkout">Перейти к оформлению</a>
            </div>`
         : `<div class="empty"><p class="empty__title">Корзина пока пуста</p><p>Выберите вещи, которые вам нравятся.</p><a class="button" href="#/catalog">Смотреть каталог</a></div>`

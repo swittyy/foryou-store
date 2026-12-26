@@ -1,4 +1,5 @@
 import { STORE } from "../config.js";
+import { sizeLabel } from "../data/products.js";
 import { cart } from "../state/cart.js";
 import { formatPrice } from "../utils/format.js";
 import { toast } from "../utils/toast.js";
@@ -6,8 +7,8 @@ import { toast } from "../utils/toast.js";
 const summary = () =>
   [
     "ДЕМО-ЗАКАЗ ForYou (не является настоящим заказом)",
-    ...cart.lines().map((l) => `${l.product.name}, размер ${l.size}, ${l.qty} шт. — ${formatPrice(l.product.price * l.qty)}`),
-    `Сумма (демо-цены): ${formatPrice(cart.subtotal())}`,
+    ...cart.lines().map((l) => `${l.product.name}, ${sizeLabel(l.size).toLowerCase()}, ${l.qty} шт. — ${formatPrice(l.product.price * l.qty)}`),
+    `Сумма: ${formatPrice(cart.subtotal())}`,
   ].join("\n");
 
 export function checkoutPage() {
@@ -36,8 +37,8 @@ export function checkoutPage() {
                </form>
                <aside aria-label="Ваш заказ">
                  <h2 class="small-title">Ваш заказ</h2>
-                 <ul class="order">${lines.map((l) => `<li><span>${l.product.name}<small>Размер ${l.size} · ${l.qty} шт.</small></span><span>${formatPrice(l.product.price * l.qty)}</span></li>`).join("")}</ul>
-                 <p class="total"><span>Сумма, демо</span><strong>${formatPrice(cart.subtotal())}</strong></p>
+                 <ul class="order">${lines.map((l) => `<li><span>${l.product.name}<small>${sizeLabel(l.size)} · ${l.qty} шт.</small></span><span>${formatPrice(l.product.price * l.qty)}</span></li>`).join("")}</ul>
+                 <p class="total"><span>Сумма</span><strong>${formatPrice(cart.subtotal())}</strong></p>
                </aside>
              </div>`;
       };

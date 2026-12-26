@@ -3,11 +3,10 @@ import { SIZES } from "../config.js";
 import { favorites } from "../state/favorites.js";
 import { productCard } from "../components/productCard.js";
 import { escapeHtml, plural } from "../utils/format.js";
-import { matches } from "../utils/search.js";
+import { matches, score } from "../utils/search.js";
 
 const SORTS = {
   featured: ["По умолчанию", () => 0],
-  new: ["Сначала новинки", (a, b) => Number(b.isNew) - Number(a.isNew)],
   "price-asc": ["Сначала дешевле", (a, b) => a.price - b.price],
   "price-desc": ["Сначала дороже", (a, b) => b.price - a.price],
 };
@@ -16,11 +15,11 @@ function select(params) {
   const { category, size, q, sort, fav } = Object.fromEntries(params);
   return PRODUCTS.filter(
     (p) =>
-      (!category || (category === "new" ? p.isNew : p.category === category)) &&
+      (!category || p.category === category) &&
       (!size || p.sizes.includes(Number(size))) &&
       (!q || matches(p, q)) &&
       (!fav || favorites.has(p.id)),
-  ).sort((SORTS[sort] ?? SORTS.featured)[1]);
+  ).sort(SORTS[sort]?.[1] ?? ((a, b) => (q ? score(b, q) - score(a, q) : 0)));
 }
 
 export function catalogPage(_, params) {
@@ -32,7 +31,7 @@ export function catalogPage(_, params) {
     nav: "catalog",
     html: `
       <section class="section">
-        <p class="eyebrow">Демонстрационный ассортимент</p>
+        <p class="eyebrow">ForYou</p>
         <h1>Каталог</h1>
         <div class="filters">
           <div class="chips" role="group" aria-label="Категория">

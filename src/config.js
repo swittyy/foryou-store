@@ -5,4 +5,4 @@ export const STORE = {
   telegram: "https://t.me/foryousize",
 };
 
-export const SIZES = [48, 50, 52, 54, 56, 58, 60, 62];
+export const SIZES = [46, 48, 50, 52, 54, 56, 58, 60, 62];

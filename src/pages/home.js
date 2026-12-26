@@ -17,8 +17,8 @@ export function homePage() {
           <a class="button" href="#/catalog">Смотреть каталог ${icons.arrow}</a>
         </div>
         <figure class="hero__media">
-          <img src="${asset("images/hero.svg")}" alt="Пальто, платье и блуза на вешалке в залитой светом арке" width="1000" height="1200" fetchpriority="high" />
-          <figcaption>Демонстрационная иллюстрация</figcaption>
+          <img src="${asset("images/hero.svg")}" alt="Пальто, кофта и безрукавка на вешалке в залитой светом арке" width="1000" height="1200" fetchpriority="high" />
+          <figcaption>Иллюстрация</figcaption>
         </figure>
       </section>
 
@@ -28,14 +28,14 @@ export function homePage() {
           ${CATEGORIES.map((c) => `
             <li><a class="category" href="#/catalog?category=${c.id}">
               <span class="category__media"><img src="${asset(`images/${c.cover}-2.svg`)}" alt="" width="600" height="800" loading="lazy" decoding="async" /></span>
-              <span class="category__name">${c.name}</span><span class="category__note">${c.note}</span>
+              <span class="category__name">${c.name}</span>
             </a></li>`).join("")}
         </ul>
       </section>
 
-      <section class="section" aria-labelledby="new-title">
-        <div class="section__head"><h2 id="new-title">Новинки</h2><a class="text-button" href="#/catalog">Весь каталог</a></div>
-        <div class="grid">${PRODUCTS.filter((p) => p.isNew).slice(0, 4).map(productCard).join("")}</div>
+      <section class="section" aria-labelledby="all-title">
+        <div class="section__head"><h2 id="all-title">В магазине</h2><a class="text-button" href="#/catalog">Весь каталог</a></div>
+        <div class="grid">${PRODUCTS.slice(0, 8).map(productCard).join("")}</div>
       </section>
 
       <section class="band" aria-labelledby="visit-title">
